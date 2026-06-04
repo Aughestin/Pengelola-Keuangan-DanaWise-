@@ -1,0 +1,118 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8"/>
+    <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+    <title>ArusDana</title>
+    <link rel="stylesheet" href="style.css"/>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css"/>
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+</head>
+<body>
+
+        <nav class="navbar">
+        <div class="logo">
+            <div class="logo-icon"><i class="fas fa-chart-pie"></i></div>
+            Dana<span>Wise</span>
+        </div>
+        
+        <div class="nav-section-label">Menu</div>
+        
+        <ul class="nav-links">
+            <li><a href="index.html"><i class="fas fa-house"></i> Dashboard</a></li>
+            <li><a href="tambah_transaksi.html"><i class="fas fa-plus-circle"></i> Tambah Transaksi</a></li>
+            <li><a href="riwayat_transaksi.html"><i class="fas fa-clock-rotate-left"></i> Riwayat</a></li>
+            <li><a href="statistik.html"><i class="fas fa-chart-bar"></i> Statistik</a></li>
+        </ul>
+        
+        <div class="nav-bottom">
+            <div class="theme-toggle" data-toggle-theme>
+                <div class="theme-toggle-left"><i class="fas fa-moon"></i> Dark Mode</div>
+                <div class="toggle-switch"></div>
+            </div>
+            <div class="nav-version">DanaWise v1.0</div>
+        </div>
+    </nav>
+
+    <div class="page-header">
+        <div>
+            <h1 class="page-title">Tambah Transaksi</h1>
+            <p class="page-subtitle">Catat pemasukan atau pengeluaranmu</p>
+        </div>
+        <a href="index.html" class="btn btn-secondary">
+            <i class="fas fa-arrow-left"></i> Kembali
+        </a>
+    </div>
+
+    <div class="form-page-wrap">
+        
+        <div class="preview-card anim anim-1" id="previewCard">
+            <div class="preview-icon" id="previewIcon" style="background: var(--border); color: var(--text-3);">
+                <i class="fas fa-receipt" id="previewIconI"></i>
+            </div>
+            <div class="preview-info">
+                <div class="preview-name" id="previewName" style="color: var(--text-3);">Preview transaksi...</div>
+                <div class="preview-meta" id="previewMeta">Isi form di bawah</div>
+            </div>
+            <div class="preview-amount" id="previewAmount" style="color: var(--text-3);">Rp 0</div>
+        </div>
+
+        <div class="card anim anim-2">
+            <div class="card-body" style="padding: 26px;">
+
+                <div class="section-title">Jenis Transaksi</div>
+                <div class="jenis-toggle">
+                    <button class="jenis-btn active-masuk" id="btnMasuk" onclick="setJenis('pemasukan')">
+                        <i class="fas fa-arrow-trend-up"></i> Pemasukan
+                    </button>
+                    <button class="jenis-btn" id="btnKeluar" onclick="setJenis('pengeluaran')">
+                        <i class="fas fa-arrow-trend-down"></i> Pengeluaran
+                    </button>
+                </div>
+
+                <hr class="form-divider"/>
+
+                <div class="section-title">Detail Transaksi</div>
+                
+                <div class="form-group">
+                    <label class="form-label">Nama Transaksi *</label>
+                    <input id="namaInput" class="form-control" type="text" placeholder="Contoh: Gaji Bulan Juni" maxlength="80"/>
+                </div>
+
+                <div class="form-group">
+                    <label class="form-label">Jumlah *</label>
+                    <div class="amount-wrap">
+                        <span class="amount-prefix">Rp</span>
+                        <input id="jumlahInput" class="form-control" type="text" inputmode="numeric" placeholder="0"/>
+                    </div>
+                </div>
+
+                <div class="form-group">
+                    <label class="form-label">Tanggal *</label>
+                    <input id="tanggalInput" class="form-control" type="date"/>
+                </div>
+
+                <hr class="form-divider"/>
+
+                <div class="section-title">Kategori</div>
+                <div class="cat-grid" id="catGrid"></div>
+                <input type="hidden" id="kategoriVal"/>
+
+                <hr class="form-divider" style="margin-top: 20px;"/>
+
+                <div class="submit-area">
+                    <button class="btn btn-secondary" onclick="resetForm()">
+                        <i class="fas fa-rotate-left"></i> Reset
+                    </button>
+                    <button class="btn btn-primary" onclick="submitForm()">
+                        <i class="fas fa-check"></i> Simpan Transaksi
+                    </button>
+                </div>
+
+            </div>
+        </div>
+
+    </div>
+    <script src="script.js" defer></script>
+</body>
+</html>

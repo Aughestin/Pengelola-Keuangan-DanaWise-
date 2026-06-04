@@ -1,0 +1,127 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8"/>
+    <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+    <title>ArusDana</title>
+    <link rel="stylesheet" href="style.css"/>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css"/>
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+</head>
+<body>
+
+        <nav class="navbar">
+        <div class="logo">
+            <div class="logo-icon"><i class="fas fa-chart-pie"></i></div>
+            Dana<span>Wise</span>
+        </div>
+        
+        <div class="nav-section-label">Menu</div>
+        
+        <ul class="nav-links">
+            <li><a href="index.html"><i class="fas fa-house"></i> Dashboard</a></li>
+            <li><a href="tambah_transaksi.html"><i class="fas fa-plus-circle"></i> Tambah Transaksi</a></li>
+            <li><a href="riwayat_transaksi.html"><i class="fas fa-clock-rotate-left"></i> Riwayat</a></li>
+            <li><a href="statistik.html"><i class="fas fa-chart-bar"></i> Statistik</a></li>
+        </ul>
+        
+        <div class="nav-bottom">
+            <div class="theme-toggle" data-toggle-theme>
+                <div class="theme-toggle-left"><i class="fas fa-moon"></i> Dark Mode</div>
+                <div class="toggle-switch"></div>
+            </div>
+            <div class="nav-version">DanaWise v1.0</div>
+        </div>
+    </nav>
+
+    <main class="main-content">
+
+        <div class="page-header">
+            <div>
+                <h1 class="page-title">Statistik</h1>
+                <p class="page-subtitle">Analisis keuangan dan tren pengeluaranmu</p>
+            </div>
+            <div class="page-header-right">
+                <div class="month-selector">
+                    <label style="font-size: 0.8rem; color: var(--text-2); white-space: nowrap;">Filter bulan:</label>
+                    <select class="form-control" id="monthFilter" onchange="renderAll()"></select>
+                </div>
+            </div>
+        </div>
+
+        <div class="insight-grid" id="insightGrid">
+            <div class="insight-card c1 anim anim-1">
+                <div class="insight-header">
+                    <div class="insight-icon"><i class="fas fa-fire"></i></div>
+                </div>
+                <div class="insight-val" id="iMaxKeluar">—</div>
+                <div class="insight-label">Pengeluaran Terbesar</div>
+            </div>
+            <div class="insight-card c2 anim anim-2">
+                <div class="insight-header">
+                    <div class="insight-icon"><i class="fas fa-trophy"></i></div>
+                </div>
+                <div class="insight-val" id="iTopKat">—</div>
+                <div class="insight-label">Kategori Paling Boros</div>
+            </div>
+            <div class="insight-card c3 anim anim-3">
+                <div class="insight-header">
+                    <div class="insight-icon"><i class="fas fa-receipt"></i></div>
+                </div>
+                <div class="insight-val" id="iTotalTx">0</div>
+                <div class="insight-label">Total Transaksi</div>
+            </div>
+            <div class="insight-card c4 anim anim-4">
+                <div class="insight-header">
+                    <div class="insight-icon"><i class="fas fa-calendar-day"></i></div>
+                </div>
+                <div class="insight-val" id="iAvgDaily">Rp 0</div>
+                <div class="insight-label">Rata-rata Pengeluaran Harian</div>
+            </div>
+        </div>
+
+        <div class="charts-grid">
+            <div class="card anim anim-3">
+                <div class="card-header">
+                    <span class="card-title">Distribusi Pengeluaran per Kategori</span>
+                </div>
+                <div class="card-body">
+                    <div class="chart-wrap-sq">
+                        <canvas id="pieChart"></canvas>
+                    </div>
+                </div>
+            </div>
+
+            <div class="card anim anim-4">
+                <div class="card-header">
+                    <span class="card-title">Rincian per Kategori</span>
+                </div>
+                <div class="card-body">
+                    <div class="cat-breakdown" id="catBreakdown"></div>
+                </div>
+            </div>
+        </div>
+
+        <div class="card anim anim-5" style="margin-bottom: 24px;">
+            <div class="card-header">
+                <span class="card-title">Tren Pengeluaran 6 Bulan Terakhir</span>
+            </div>
+            <div class="card-body">
+                <div class="chart-wrap-wide">
+                    <canvas id="lineChart"></canvas>
+                </div>
+            </div>
+        </div>
+
+        <div class="card anim anim-6">
+            <div class="card-header">
+                <span class="card-title">Top 5 Pengeluaran Terbesar</span>
+            </div>
+            <div class="card-body">
+                <div class="top-tx-list" id="topTxList"></div>
+            </div>
+        </div>
+    </main>
+    <script src="script.js" defer></script>
+</body>
+</html>

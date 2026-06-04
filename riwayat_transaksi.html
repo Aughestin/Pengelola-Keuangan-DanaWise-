@@ -1,0 +1,160 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8"/>
+    <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+    <title>ArusDana</title>
+    <link rel="stylesheet" href="style.css"/>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css"/>
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+</head>
+<body>
+
+        <nav class="navbar">
+        <div class="logo">
+            <div class="logo-icon"><i class="fas fa-chart-pie"></i></div>
+            Dana<span>Wise</span>
+        </div>
+        
+        <div class="nav-section-label">Menu</div>
+        
+        <ul class="nav-links">
+            <li><a href="index.html"><i class="fas fa-house"></i> Dashboard</a></li>
+            <li><a href="tambah_transaksi.html"><i class="fas fa-plus-circle"></i> Tambah Transaksi</a></li>
+            <li><a href="riwayat_transaksi.html"><i class="fas fa-clock-rotate-left"></i> Riwayat</a></li>
+            <li><a href="statistik.html"><i class="fas fa-chart-bar"></i> Statistik</a></li>
+        </ul>
+        
+        <div class="nav-bottom">
+            <div class="theme-toggle" data-toggle-theme>
+                <div class="theme-toggle-left"><i class="fas fa-moon"></i> Dark Mode</div>
+                <div class="toggle-switch"></div>
+            </div>
+            <div class="nav-version">DanaWise v1.0</div>
+        </div>
+    </nav>
+
+    <main class="main-content">
+
+        <div class="page-header">
+            <div>
+                <h1 class="page-title">Riwayat Transaksi</h1>
+                <p class="page-subtitle">Kelola dan telusuri semua transaksimu</p>
+            </div>
+            <div class="page-header-right">
+                <a href="tambah_transaksi.html" class="btn btn-primary">
+                    <i class="fas fa-plus"></i> Tambah
+                </a>
+            </div>
+        </div>
+
+        <div class="filter-bar anim anim-1">
+            <div class="search-wrap">
+                <i class="fas fa-magnifying-glass"></i>
+                <input class="form-control" id="searchInput" type="text" placeholder="Cari transaksi..."/>
+            </div>
+            <div class="filter-selects">
+                <select class="form-control" id="filterJenis">
+                    <option value="">Semua Jenis</option>
+                    <option value="pemasukan">Pemasukan</option>
+                    <option value="pengeluaran">Pengeluaran</option>
+                </select>
+                <select class="form-control" id="filterKategori">
+                    <option value="">Semua Kategori</option>
+                </select>
+                <input class="form-control" id="filterDateFrom" type="date" title="Dari tanggal"/>
+                <input class="form-control" id="filterDateTo" type="date" title="Sampai tanggal"/>
+                <button class="btn btn-ghost btn-sm" onclick="resetFilters()">
+                    <i class="fas fa-filter-circle-xmark"></i> Reset
+                </button>
+            </div>
+        </div>
+
+        <div class="summary-strip anim anim-2" id="summaryStrip"></div>
+
+        <div class="card anim anim-3">
+            <div class="table-wrap">
+                <table>
+                    <thead>
+                        <tr>
+                            <th class="sortable sorted" id="th-tanggal" onclick="setSortCol('tanggal')">
+                                Tanggal <span class="sort-icon fas fa-sort-down"></span>
+                            </th>
+                            <th>Nama</th>
+                            <th>Kategori</th>
+                            <th>Jenis</th>
+                            <th class="sortable" id="th-jumlah" onclick="setSortCol('jumlah')">
+                                Jumlah <span class="sort-icon fas fa-sort"></span>
+                            </th>
+                            <th>Aksi</th>
+                        </tr>
+                    </thead>
+                    <tbody id="txTableBody"></tbody>
+                </table>
+            </div>
+            <div class="pagination" id="paginationArea"></div>
+        </div>
+
+    </main>
+
+    <div class="modal-overlay" id="editModal">
+        <div class="modal">
+            <div class="modal-header">
+                <span class="modal-title">Edit Transaksi</span>
+                <button class="modal-close" onclick="closeModal()"><i class="fas fa-xmark"></i></button>
+            </div>
+            <div class="modal-body">
+                <input type="hidden" id="editId"/>
+                <div class="modal-edit-grid">
+                    <div class="form-group" style="margin: 0;">
+                        <label class="form-label">Nama Transaksi</label>
+                        <input class="form-control" id="editNama" type="text"/>
+                    </div>
+                    <div class="form-group" style="margin: 0;">
+                        <label class="form-label">Jumlah (Rp)</label>
+                        <input class="form-control" id="editJumlah" type="text" inputmode="numeric"/>
+                    </div>
+                    <div class="form-group" style="margin: 0;">
+                        <label class="form-label">Jenis</label>
+                        <select class="form-control" id="editJenis" onchange="onEditJenisChange()">
+                            <option value="pemasukan">Pemasukan</option>
+                            <option value="pengeluaran">Pengeluaran</option>
+                        </select>
+                    </div>
+                    <div class="form-group" style="margin: 0;">
+                        <label class="form-label">Kategori</label>
+                        <select class="form-control" id="editKategori"></select>
+                    </div>
+                    <div class="form-group" style="margin: 0;">
+                        <label class="form-label">Tanggal</label>
+                        <input class="form-control" id="editTanggal" type="date"/>
+                    </div>
+                </div>
+            </div>
+            <div class="modal-footer">
+                <button class="btn btn-secondary" onclick="closeModal()">Batal</button>
+                <button class="btn btn-primary" onclick="saveEdit()"><i class="fas fa-check"></i> Simpan</button>
+            </div>
+        </div>
+    </div>
+
+    <div class="modal-overlay" id="deleteModal">
+        <div class="modal" style="max-width: 400px;">
+            <div class="modal-header">
+                <span class="modal-title">Hapus Transaksi?</span>
+                <button class="modal-close" onclick="closeDeleteModal()"><i class="fas fa-xmark"></i></button>
+            </div>
+            <div class="modal-body">
+                <p style="color: var(--text-2); font-size: 0.9rem;">
+                    Transaksi <strong id="deleteName"></strong> akan dihapus permanen. Tindakan ini tidak bisa dibatalkan.
+                </p>
+            </div>
+            <div class="modal-footer">
+                <button class="btn btn-secondary" onclick="closeDeleteModal()">Batal</button>
+                <button class="btn btn-danger" onclick="confirmDelete()"><i class="fas fa-trash"></i> Hapus</button>
+            </div>
+        </div>
+    </div>
+    <script src="script.js" defer></script>
+</body>
+</html>

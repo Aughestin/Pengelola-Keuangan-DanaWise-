@@ -1,0 +1,111 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8"/>
+    <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+    <title>ArusDana</title>
+    <link rel="stylesheet" href="style.css"/>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css"/>
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+</head>
+<body>
+
+    <nav class="navbar">
+        <div class="logo">
+            <div class="logo-icon"><i class="fas fa-chart-pie"></i></div>
+            Dana<span>Wise</span>
+        </div>
+        <div class="nav-section-label">Menu</div>
+        <ul class="nav-links">
+            <li><a href="index.html"><i class="fas fa-house"></i> Dashboard</a></li>
+            <li><a href="tambah_transaksi.html"><i class="fas fa-plus-circle"></i> Tambah Transaksi</a></li>
+            <li><a href="riwayat_transaksi.html"><i class="fas fa-clock-rotate-left"></i> Riwayat</a></li>
+            <li><a href="statistik.html"><i class="fas fa-chart-bar"></i> Statistik</a></li>
+        </ul>
+        <div class="nav-bottom">
+            <div class="theme-toggle" data-toggle-theme>
+                <div class="theme-toggle-left"><i class="fas fa-moon"></i> Dark Mode</div>
+                <div class="toggle-switch"></div>
+            </div>
+            <div class="nav-version">DanaWise v1.0</div>
+        </div>
+    </nav>
+
+    <main class="main-content">
+
+        <div class="page-header">
+            <div>
+                <h1 class="page-title">Dashboard</h1>
+            </div>
+            <div class="page-header-right">
+                <a href="tambah_transaksi.html" class="btn btn-primary anim anim-1">
+                    <i class="fas fa-plus"></i> Tambah Transaksi
+                </a>
+            </div>
+        </div>
+
+        <div class="summary-grid">
+            <div class="sum-card saldo anim anim-1">
+                <div class="sum-icon"><i class="fas fa-wallet"></i></div>
+                <div class="sum-label">Total Saldo</div>
+                <div class="sum-amount" id="valSaldo">Rp 0</div>
+                <div class="sum-sub">Pemasukan dikurangi pengeluaran</div>
+            </div>
+            <div class="sum-card masuk anim anim-2">
+                <div class="sum-icon"><i class="fas fa-arrow-trend-up"></i></div>
+                <div class="sum-label">Total Pemasukan</div>
+                <div class="sum-amount" id="valMasuk">Rp 0</div>
+                <div class="sum-sub" id="countMasuk">0 transaksi masuk</div>
+            </div>
+            <div class="sum-card keluar anim anim-3">
+                <div class="sum-icon"><i class="fas fa-arrow-trend-down"></i></div>
+                <div class="sum-label">Total Pengeluaran</div>
+                <div class="sum-amount" id="valKeluar">Rp 0</div>
+                <div class="sum-sub" id="countKeluar">0 transaksi keluar</div>
+            </div>
+        </div>
+
+        <div class="quick-stats">
+            <div class="qstat anim anim-2">
+                <div class="qstat-val" id="qTotalTx">0</div>
+                <div class="qstat-label">Total Transaksi</div>
+            </div>
+            <div class="qstat anim anim-3">
+                <div class="qstat-val" id="qAvgKeluar">Rp 0</div>
+                <div class="qstat-label">Rata-rata Pengeluaran</div>
+            </div>
+            <div class="qstat anim anim-4">
+                <div class="qstat-val" id="qBulanIni">Rp 0</div>
+                <div class="qstat-label">Pengeluaran Bulan Ini</div>
+            </div>
+            <div class="qstat anim anim-5">
+                <div class="qstat-val" id="qKategori">—</div>
+                <div class="qstat-label">Kategori Paling Boros</div>
+            </div>
+        </div>
+
+        <div class="dashboard-bottom">
+            <div class="card anim anim-4">
+                <div class="card-header">
+                    <span class="card-title">Grafik Pengeluaran Bulanan</span>
+                    <a href="statistik.html" class="btn btn-ghost btn-sm">Lihat Statistik →</a>
+                </div>
+                <div class="card-body">
+                    <div class="chart-wrap"><canvas id="expenseChart"></canvas></div>
+                </div>
+            </div>
+
+            <div class="card anim anim-5">
+                <div class="card-header">
+                    <span class="card-title">Transaksi Terbaru</span>
+                    <a href="riwayat_transaksi.html" class="btn btn-ghost btn-sm">Lihat Semua →</a>
+                </div>
+                <div class="card-body">
+                    <div class="tx-list" id="recentTxList"></div>
+                </div>
+            </div>
+        </div>
+    </main>
+    <script src="script.js" defer></script>
+</body>
+</html>
